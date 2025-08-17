@@ -1,0 +1,124 @@
+/* style.css */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+}
+
+.night-sky {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    transform: rotateZ(45deg);
+}
+
+/* --- Fondo de estrellas optimizado --- */
+@keyframes move-stars {
+    from {transform: translateY(0px);}
+    to {transform: translateY(-2000px);}
+}
+
+.stars {
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    box-shadow: 757px 1563px #FFF, 1598px 1779px #FFF, 153px 446px #FFF, /* ... (se añadirían muchas más para un efecto denso) ... */ 1292px 1338px #FFF;
+    animation: move-stars 200s linear infinite;
+}
+
+.twinkling {
+    width: 100%;
+    height: 100%;
+    background: transparent url(https://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center;
+    animation: move-twink-back 200s linear infinite;
+}
+
+@keyframes move-twink-back {
+    from {background-position:0 0;}
+    to {background-position:-10000px 5000px;}
+}
+
+/* --- La Luna --- */
+.moon {
+    position: absolute;
+    top: 50px;
+    right: 100px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    box-shadow: 15px 15px 0 0 #f7f7f7;
+    filter: drop-shadow(0 0 15px #f7f7f7);
+    transform: rotate(45deg);
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    font-family: "Playfair Display", serif;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#message-container {
+    max-width: 800px;
+    background: rgba(10, 20, 40, 0.75);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+    padding: 30px 40px;
+    color: #E0E0E0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hidden {
+    display: none;
+}
+
+h1 {
+    font-size: 2.8em;
+    font-style: italic;
+    color: #FFD700;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #FFD700;
+}
+
+#message-container p {
+    font-size: 1.3em;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+#message-container p.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#startButton {
+    padding: 18px 35px;
+    font-size: 1.6em;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    background-color: #FFD700;
+    color: #1B2735;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 20px #FFD700;
+}
+
+#startButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #FFD700;
+}
